@@ -1,0 +1,108 @@
+﻿@{
+    Layout = "";
+}
+
+<html>
+<head>
+    <title>Welcome to IFS e-Learning</title>
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-ui/bootstrap-ui.css" rel="stylesheet" />
+    <link href="~/Content/angular-material.css" />
+
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap-ui/bootstrap-ui.js"></script>
+    <script src="~/Scripts/countries.js"></script>
+
+    <!--angular-->
+    <script src="~/Scripts/angular/angular.js"></script>
+    <script src="~/Scripts/angular/angular-route.js"></script>
+    <script src="~/Scripts/angular-animate/angular-animate.js"></script>
+    <script src="~/Scripts/angular-aria/angular-aria.js"></script>
+    <script src="~/Scripts/angular/angular-messages.js"></script>
+    <script src="~/Scripts/angular-material/angular-material.js"></script>
+    <script src="~/Scripts/angularControllers/loginController.js"></script>
+
+</head>
+
+<body ng-app="MyApp">
+
+
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("IFS e-Learning", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse" style="float:right">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Sign In", "Index", "Home", new { area = "" }, null)</li>
+                    <li>@Html.ActionLink("Register", "Register", "Home", new { area = "" }, null)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container body-content">
+
+        <div class="col-md-8">
+
+            <div class="jumbotron">
+                <h1>Welcome</h1>
+                <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
+                <p><a href="http://asp.net" class="btn btn-primary btn-lg">Learn more &raquo;</a></p>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <h2>Getting started</h2>
+                    <p>
+                        ASP.NET Web API is a framework that makes it easy to build HTTP services that reach
+                        a broad range of clients, including browsers and mobile devices. ASP.NET Web API
+                        is an ideal platform for building RESTful applications on the .NET Framework.
+                    </p>
+                    <p><a class="btn btn-default" href="http://go.microsoft.com/fwlink/?LinkId=301870">Learn more &raquo;</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h2>Get more libraries</h2>
+                    <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
+                    <p><a class="btn btn-default" href="http://go.microsoft.com/fwlink/?LinkId=301871">Learn more &raquo;</a></p>
+                </div>
+                <div class="col-md-4">
+                    <h2>Web Hosting</h2>
+                    <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
+                    <p><a class="btn btn-default" href="http://go.microsoft.com/fwlink/?LinkId=301872">Learn more &raquo;</a></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4" ng-controller="loginController">
+            <br /><br /><br />
+            <!--Login form goes here-->
+            <form name="loginForm" ng-submit="login()">
+                <h3>Sign In</h3>
+                <label for="name" class="required">User Name</label>
+                <input type="text" class="form-control" ng-model="registerData.UserName" name="name" required />
+                
+                <label for="name" class="required">Password</label>
+                <input type="password" class="form-control" ng-model="registerData.Password" name="name" required />
+                <br />
+                <div style="float:right">
+                    <button type="submit" class="btn btn-primary">Sign In</button>
+                    <button class="btn btn-default">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-12">
+            <hr />
+            <footer>
+                <p>&copy; @DateTime.Now.Year - IFS e-Learning Application</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

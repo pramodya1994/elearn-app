@@ -1,0 +1,151 @@
+﻿
+@{
+    Layout = "";
+    //ViewBag.Title = "Register";
+}
+
+<html>
+<head>
+    <title>Register | IFS e-Learning</title>
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-ui/bootstrap-ui.css" rel="stylesheet" />
+    <link href="~/Content/angular-material.css" />
+
+    <script src="~/Scripts/jquery-1.10.2.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap-ui/bootstrap-ui.js"></script>
+    <script src="~/Scripts/countries.js"></script>
+
+    <!--angular-->
+    <script src="~/Scripts/angular/angular.js"></script>
+    <script src="~/Scripts/angular/angular-route.js"></script>
+    <script src="~/Scripts/angular-animate/angular-animate.js"></script>
+    <script src="~/Scripts/angular-aria/angular-aria.js"></script>
+    <script src="~/Scripts/angular/angular-messages.js"></script>
+    <script src="~/Scripts/angular-material/angular-material.js"></script>
+    <script src="~/Scripts/angularControllers/registerController.js"></script>
+
+</head>
+
+<body ng-app="MyApp">
+
+
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @Html.ActionLink("IFS e-Learning", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            </div>
+            <div class="navbar-collapse collapse" style="float:right">
+                <ul class="nav navbar-nav">
+                    <li>@Html.ActionLink("Sign In", "Index", "Home", new { area = "" }, null)</li>
+                    <li>@Html.ActionLink("Register", "Register", "Home", new { area = "" }, null)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="container body-content">
+
+        <div class="col-md-12" ng-controller="registerController">
+            <br /><br /><br />
+            <!--Register form here-->
+            <form name="registerForm" role="form" data-toggle="validator" ng-submit="register()">
+                <h2>Register</h2>
+                <div class="col-md-12">
+                    <div class="form-group col-md-6">
+                        <label for="name" class="required">User Name</label>
+                        <input type="text" class="form-control" ng-model="registerData.UserName" name="username" required />
+                        <!--
+                        <div ng-show="registerForm.username.$error.required">
+                            Field required
+                        </div>
+                            -->
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="name" class="required">Password</label>
+                        <input type="password" class="form-control" ng-model="registerData.Password" name="pass" required />
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group col-md-6">
+                        <label>Resister as a</label>
+                        <select class="form-control" ng-model="registerData.UserType" required>
+                            <option disabled selected value></option>
+                            <option value="participant">Participant</option>
+                            <option value="course admin">Course Admin</option>
+                        </select>
+                        <div class="help-block with-errors"></div>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="name" class="required">Confirm Password</label>
+                        <input type="password" class="form-control" ng-model="registerData.confirmpass" name="confirmpass" required data-match="#pass" data-match-error="Whoops, these don't match" />
+                        <div class="help-block with-errors"></div>
+                        <!--confirm password javascript validation-->
+                        <script type="text/javascript">
+                            var password = document.getElementById("pass"), confirmpass = document.getElementById("confirmpass");
+
+                            function validatePassword() {
+                                if (password.value != confirmpass.value) {
+                                    confirmpass.setCustomValidity("Passwords Don't Match");
+                                } else {
+                                    confirmpass.setCustomValidity('');
+                                }
+                            }
+
+                            password.onchange = validatePassword;
+                            confirmpass.onkeyup = validatePassword;
+                        </script>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group col-md-6">
+                        <label for="name" class="required">First Name</label>
+                        <input type="text" class="form-control" ng-model="registerData.FirstName" name="firstname" required />
+                        <div class="help-block with-errors"></div>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="name">Last Name</label>
+                        <input type="text" class="form-control" ng-model="registerData.LastName" name="lastname" />
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-6 form-group">
+                        <label for="name" class="required">Country</label>
+                        <!--use country.js to populate select-->
+                        <select id="country2" name="country2" ng-model="registerData.Country" class="form-control" required data-onload-select2></select>
+                        <div class="help-block with-errors"></div>
+                        <!--populate select script-->
+                        <script language="javascript">
+                            populateCountries("country2");
+                        </script>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="name">Email</label>
+                        <input type="email" class="form-control" ng-model="registerData.Email" name="email" />
+                        <div class="help-block with-errors"></div>
+                    </div>
+                </div>
+                <div style="float:right">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button class="btn btn-default">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-12">
+            <hr />
+            <footer>
+                <p>&copy; @DateTime.Now.Year - IFS e-Learning Application</p>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
